@@ -1,0 +1,9 @@
+{
+  "cachorro_tripo": {
+    "file": "assets/characters/cachorro_tripo.glb",
+    "rigType": "humanoid",
+    "heightMeters": 0.799,
+    "forwardAxis": "+z",
+    "shapeKeysFound": []
+  }
+}
