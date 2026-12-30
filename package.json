@@ -1,0 +1,27 @@
+{
+  "name": "pov-suspense-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic 9:16 30fps first-person POV suspense 3D Shorts pipeline in Three.js r188 and FFmpeg.",
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs --json",
+    "lint": "node scripts/lint-r188.mjs engine lab --json",
+    "preview": "node scripts/preview-server.mjs --port 4173",
+    "audio:ep00": "node scripts/audio-pipeline.mjs --episode episodes/ep00_teste --json",
+    "lookcheck:ep00": "node scripts/qa-gate.mjs --entry lab/preview.html --episode episodes/ep00_teste --look-check --json",
+    "lookcheck:engine": "node scripts/qa-gate.mjs --entry lab/preview.html --episode episodes/ep00_teste --look-check --engine-matrix --json",
+    "qa:motion": "node scripts/qa-gate.mjs --entry lab/preview.html --motion-qa --filmstrip --json",
+    "preview:draft": "node scripts/render-draft.mjs",
+    "render:ep00:dry": "node scripts/render-segment.mjs --episode episodes/ep00_teste --segment all --dry-run --json",
+    "render:ep00": "node scripts/render-segment.mjs --episode episodes/ep00_teste --segment all --json",
+    "assemble:ep00": "node scripts/assemble.mjs --episode episodes/ep00_teste --json",
+    "qa:ep00": "node scripts/qa-gate.mjs --episode episodes/ep00_teste --video episodes/ep00_teste/out/final.mp4 --entry lab/preview.html --json"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

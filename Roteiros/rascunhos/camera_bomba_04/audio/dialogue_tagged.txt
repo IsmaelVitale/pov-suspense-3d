@@ -1,0 +1,44 @@
+# MODELO SUGERIDO: eleven_v4 (stability: 0.5, similarity_boost: 0.75, language: "pt")
+# EPISÓDIO: ep01_bomba04 — A Câmera da Bomba 04 (55.0 s — Versão Enxuta)
+# REGRA: zero SSML, zero tags de SFX na voz, 100% PT-BR por extenso.
+# NOTA: falas curtas (< 150 chars) agrupadas em take contínuo > 250 chars ou com frase-âncora para corte limpo no FFmpeg.
+
+=== FALANTE: cliente_01 (voz masculina calma, educada, sotaque natural de estrada) ===
+<!-- TAKE CONTÍNUO > 250 chars — fatiar por linha no FFmpeg nos timestamps indicados -->
+<!-- DESCARTE NO FFmpeg: cortar frase-âncora inicial se necessário -->
+[casual, relaxed] Boa noite, tudo tranquilo por aqui nessa madrugada? A estrada hoje tá bem vazia mesmo. [short pause]
+
+<!-- [ID: line_01 | t: 09.2s | acoustics: room | pan: 0.05] -->
+[friendly, casual] Boa noite, parceiro. Libera cinquenta na quatro? E um café bem forte. [short pause]
+
+<!-- [ID: line_02 | t: 15.8s | acoustics: room | pan: 0.05] -->
+[relaxed, conversational] Trabalha sozinho até as seis? [short pause]
+
+<!-- [ID: line_03 | t: 31.5s | acoustics: room | pan: 0.05] -->
+[calm, subtly amused] Tudo certo aí nas câmeras? Parece que viu fantasma.
+
+=== FALANTE: protagonista (voz jovem masculina natural, Lucas) ===
+<!-- BLOCO 1 — normalidade e disfarce (com frase-âncora de aquecimento) -->
+<!-- DESCARTE NO FFmpeg: cortar tudo antes da fala real -->
+[casual, tired] Mais uma madrugada quieta aqui no posto, só olhando as câmeras e esperando dar seis horas. [short pause]
+<!-- [ID: line_04 | t: 03.6s | acoustics: close_whisper | pan: 0.0] -->
+[puzzled, low] Ué... não tem ninguém na quatro... [short pause]
+<!-- [ID: line_05 | t: 12.6s | acoustics: room | pan: 0.0] -->
+[polite, slightly off] Boa noite... claro, senhor.
+
+<!-- BLOCO 2 — virada tensa (com frase-âncora emocional) -->
+<!-- DESCARTE NO FFmpeg: cortar tudo antes da fala real -->
+[tense, hushed] Eu tô olhando pra tela da câmera da bomba quatro e meu coração disparou de uma vez. [short pause]
+<!-- [ID: line_06 | t: 29.2s | acoustics: close_whisper | pan: 0.0] -->
+[whispers, stunned] Um minuto...
+
+=== PLANO DE AMBIÊNCIA, DRONE & SFX (PARA dialogue.json) ===
+- 00.0s–27.8s | amb_store_hum_fridge.wav [SFX NOVO] | loop | vol 0.28 | pan 0.0
+- 00.0s–55.0s | amb_night_station.mp3 (Assets/sfx/) | acoustics: cabin_muffled | loop | vol 0.16 | pan 0.0
+- 05.4s       | sfx_car_arrival_idle.wav [SFX NOVO] | acoustics: cabin_muffled | vol 0.50 | pan 0.10
+- 08.2s       | sfx_door_bell_chime.wav [SFX NOVO] | vol 0.85 | pan 0.15
+- 18.0s       | sfx_phone_msg.mp3 (Assets/sfx/) | vol 0.78 | pan 0.08
+- 28.0s–50.0s | bgm_suspense_drone.mp3 (Assets/sfx/) | acoustics: bgm_bed | fadeIn 0.6 | vol 0.60 | pan 0.0  # corta amb_store_hum no seco
+- 35.2s       | sfx_phone_dial_voicemail.wav [SFX NOVO] | acoustics: phone_call | vol 0.80 | pan 0.05
+- 41.2s       | sfx_car_arrival_idle.wav [SFX NOVO] | acoustics: cabin_muffled | vol 0.62 | pan -0.20
+- 49.5s       | sfx_reveal_sting.mp3 (Assets/sfx/) | vol 1.15 | pan 0.0

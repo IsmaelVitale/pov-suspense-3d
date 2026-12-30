@@ -1,0 +1,156 @@
+\# Three.js r188 (WebGPU/TSL), Rigging \& Determinism Guardrails
+
+
+
+Open this reference whenever editing code under `engine/` or `lab/`, or debugging lint/render failures.
+
+
+
+\## 1. Pinned Runtime \& Import Rules (`three@0.188.0`)
+
+
+
+\- Import core classes and `WebGPURenderer` exclusively from `"three/webgpu"`.
+
+\- Import shading nodes (`pass`, `uniform`, `screenUV`, `vec2`, `vec3`, `vec4`, `mix`, `clamp`, `smoothstep`, `dot`, `sin`, `fract`, `float`, `length`) exclusively from `"three/tsl"`.
+
+\- Import addons exclusively from `"three/addons/..."` (never `"three/examples/jsm/..."`).
+
+\- Never mix imports from `"three"` and `"three/webgpu"` in the same module tree (breaks `instanceof` and internal node registries).
+
+\- Always call `await renderer.init()` and `await renderer.compileAsync(scene, camera)` before rendering frame `0`.
+
+
+
+\## 2. Removed / Deprecated APIs Blocked by `scripts/lint-r188.mjs`
+
+
+
+| Blocked Pattern | Required r188 Replacement | Why |
+
+| :--- | :--- | :--- |
+
+| `new THREE.Clock()` | Pure `t = frame / 30` (or `THREE.Timer` in non-render tools) | Deprecated in r183; breaks frame determinism |
+
+| `EffectComposer`, `PostProcessing` | `new THREE.RenderPipeline(renderer)` + `pass(scene, camera)` | 27 legacy passes removed in r188; `PostProcessing` renamed `RenderPipeline` |
+
+| `THREE.PCFSoftShadowMap` | `THREE.PCFShadowMap` | Removed in r186; `PCFShadowMap` is soft by default |
+
+| `LightProbe` | `LightProbeGrid` | Removed in r188 |
+
+| `renderer.renderAsync()` | `await renderer.init()` once, then sync `renderer.render()` | Deprecated since r181 |
+
+| `THREE.sRGBEncoding` | `THREE.SRGBColorSpace` | Legacy encoding constant removed |
+
+| `gltf.scene.clone()` on rigged models | `SkeletonUtils.clone(gltf.scene)` | `.clone()` shares the skeleton across instances |
+
+| Built-in TSL `time` node | Explicit `const uTime = uniform(0)` updated in `seek(frame)` | Built-in `time` drifts in headless frame capture |
+
+| `Math.random()` / `Date.now()` / `performance.now()` | Seeded PRNG (Mulberry32) and `t = frame / fps` | Breaks `max\_diff === 0` out-of-order seek check |
+
+
+
+\## 3. Integrated GPU Performance Profile (Radeon 760M / Shared VRAM)
+
+
+
+\- Always run `scripts/doctor.mjs` on a new machine to measure `WebGPURenderer` native vs `forceWebGL: true`. If WebGL2 beats WebGPU on the target hardware (common when no compute shaders are used), keep TSL materials intact and pass `--force-webgl` by default.
+
+\- Maximum \*\*1 shadow-casting light\*\* per interior/night shot (`1024x1024` shadow map) and \*\*1 directional sun shadow\*\* (`2048x2048` tight frustum) in exterior daylight shots. Keep all secondary/practical point lights with `castShadow = false`.
+
+\- Keep total scene geometry budget under `80k` triangles and texture dimensions `<= 1024px` (`<= 2048px` allowed only for large exterior valley terrain).
+
+
+
+\## 4. Character Rigging Contract (`humanoid` \& `quadruped`)
+
+
+
+\### Cloning \& Culling
+
+\- Clone every character asset via `SkeletonUtils.clone(gltf.scene)`.
+
+\- Traverse and set `child.frustumCulled = false` on every `SkinnedMesh` so wide-angle `9:16` framing never makes an actor disappear when their bind-pose bounding sphere leaves the frame.
+
+
+
+\### Deterministic Animation Blending
+
+\- \*\*NEVER\*\* call `action.crossFadeTo()` or `mixer.update(delta)`. Both depend on playback history and fail out-of-order seeking.
+
+\- To evaluate frame `f` at time `t = f / fps`:
+
+&#x20; 1. Reset all clip actions to weight `0`.
+
+&#x20; 2. Compute active clip weight(s) directly from `storyboard.json` keyframes using pure `smoothstep(0, 1, blendProgress)`.
+
+&#x20; 3. Set `action.enabled = true`, `action.setEffectiveWeight(weight)`, and `action.time = localClipTime % clipDuration`.
+
+&#x20; 4. Call `mixer.update(0)` (forces deterministic pose evaluation with zero delta advancement), then `root.updateMatrixWorld(true)`.
+
+\- Apply procedural \*\*Layer 2 head/neck tracking\*\* \*after\* `mixer.update(0)` using world-space target direction clamped to natural anatomical limits (`humanoid`: yaw `±55°`, pitch `±25°`; `quadruped`: yaw `±45°`, pitch `±20°`).
+
+
+
+\### Standardized 6 Shape Keys + Automatic Fallback
+
+
+
+Every speaking humanoid or expressive quadruped exported from Blender should expose up to 6 normalized morph targets (exact or alias-matched in `catalog.json`):
+
+
+
+1\. `mouthOpen` — driven frame-by-frame by `lipsync.json` (`0.0` to `1.0`).
+
+2\. `eyeBlinkL` — deterministic periodic blink (`seed` per actor, \~3.4s cycle, `0.13s` duration).
+
+3\. `eyeBlinkR` — paired with `eyeBlinkL`.
+
+4\. `browDown` — tense / angry / suspicious expression weight.
+
+5\. `browUp` — scared / startled expression weight.
+
+6\. `mouthTense` — grimace / tight lips weight.
+
+
+
+\*\*Automatic fallback chain for mouth animation\*\*:
+
+1\. Morph target (`mouthOpen` / `jawOpen` / `viseme\_aa` / `aa`).
+
+2\. Bone rotation on `jawBone` (X-axis rotation `0` to `0.26 rad` for humans, `0` to `0.38 rad` for dogs barking/growling).
+
+3\. Subtle procedural head-nod emphasis synced to `mouthOpen` if a background extra lacks both morphs and a jaw bone (never crashes render).
+
+
+
+\## 5. Vehicle \& World Socket Contract
+
+
+
+The engine locates movable scene parts and POV hand sockets strictly by node name inside `.glb` files:
+
+
+
+\- \*\*Car hierarchy (`carro\_01.glb`)\*\*:
+
+&#x20; - `Car\_Root` (pivot at ground `y = 0` between wheels, facing `-Z` or `+Z` declared in `catalog.json`)
+
+&#x20; - `Car\_Door\_FL` (pivot on front hinge; rotates smoothly around `Y`)
+
+&#x20; - `Car\_Steering\_Wheel` (pivot at steering column center; rotates around local forward axis)
+
+&#x20; - `Car\_Wheel\_FL`, `Car\_Wheel\_FR`, `Car\_Wheel\_RL`, `Car\_Wheel\_RR` (auto-rotated by `distanceTraveled / wheelRadius`)
+
+&#x20; - `Socket\_Driver\_Eye` (child of `Car\_Root`)
+
+&#x20; - `Socket\_Car\_Door\_Handle` (child of `Car\_Door\_FL`)
+
+&#x20; - `Socket\_Steering\_L`, `Socket\_Steering\_R` (children of `Car\_Steering\_Wheel`)
+
+&#x20; - `Socket\_Ignition` (child of `Car\_Root`)
+
+\- \*\*Door / Prop sockets\*\*:
+
+&#x20; - Always parent `Socket\_\*` Empties under the moving mesh in Blender so `socket.getWorldPosition()` and `socket.getWorldQuaternion()` automatically follow door swings and steering rotation.
+
