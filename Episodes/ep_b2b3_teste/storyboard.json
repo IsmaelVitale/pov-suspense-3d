@@ -1,0 +1,476 @@
+{
+  "episodeId": "ep_b2b3_teste",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 45.0,
+  "set": "motel_estrada",
+  "mood": "day_harsh",
+  "timeOfDay": 13.0,
+  "fog": "none",
+  "weather": "dry",
+  "continueFrom": null,
+  "segments": [
+    {
+      "id": "seg_01",
+      "start": 0.0,
+      "end": 15.0,
+      "label": "Bloco 2: Saida do carro (exit_car), props (cup -> phone), celular 1a pessoa, caminhada e Kate A->B na grade 1m"
+    },
+    {
+      "id": "seg_02",
+      "start": 15.0,
+      "end": 30.0,
+      "label": "Bloco 3: Crossfade de gestos, lip-sync visual + Look-At, whip-pan + lanterna, crouch/peek_side e sprint anticipation"
+    },
+    {
+      "id": "seg_03",
+      "start": 30.0,
+      "end": 45.0,
+      "label": "Bloco 2+3: Entrada no carro (enter_car), ignicao, volante IK girando, retrovisor planar e conducao reta"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "carro_prota",
+      "asset": "carro_01",
+      "keyframes": [
+        { "t": 0.0, "position": [5.6, 0.0, 2.0], "yaw": 0.0, "doorFL": 0.0, "steer": 0.0, "headlights": 0.0 },
+        { "t": 34.8, "position": [5.6, 0.0, 2.0], "yaw": 0.0, "doorFL": 0.0, "steer": 0.0, "headlights": 0.0 },
+        { "t": 35.2, "position": [5.6, 0.0, 2.0], "yaw": 0.0, "doorFL": 0.0, "steer": -0.42, "headlights": 0.0 },
+        { "t": 36.8, "position": [3.1, 0.0, -3.5], "yaw": 0.38, "doorFL": 0.0, "steer": -0.32, "headlights": 0.0 },
+        { "t": 38.4, "position": [0.7, 0.0, -15.0], "yaw": 0.16, "doorFL": 0.0, "steer": -0.08, "headlights": 0.0 },
+        { "t": 40.6, "position": [0.0, 0.0, -40.0], "yaw": 0.0, "doorFL": 0.0, "steer": 0.0, "headlights": 0.0 },
+        { "t": 45.0, "position": [0.0, 0.0, -92.0], "yaw": 0.0, "doorFL": 0.0, "steer": 0.0, "headlights": 0.0 }
+      ]
+    }
+  ],
+  "pov": {
+    "character": "leonard",
+    "baseFov": 105,
+    "keyframes": [
+      {
+        "t": 0.0,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.0, 0.0],
+        "lookOffset": [0.6, -0.04, -10.0],
+        "fov": 105,
+        "tension": 0.15
+      },
+      {
+        "t": 1.4,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.0, 0.0],
+        "lookOffset": [-1.8, -0.1, -0.4],
+        "fov": 105,
+        "tension": 0.15
+      },
+      {
+        "t": 3.2,
+        "mode": "exit_car",
+        "vehicleId": "carro_prota",
+        "position": [4.65, 1.38, 1.92],
+        "lookAt": [1.5, 1.25, 1.95],
+        "fov": 105,
+        "tension": 0.15
+      },
+      {
+        "t": 4.8,
+        "mode": "exit_car",
+        "vehicleId": "carro_prota",
+        "position": [3.48, 1.64, 1.92],
+        "lookAt": [12.5, 1.45, 0.8],
+        "fov": 105,
+        "tension": 0.15
+      },
+      {
+        "t": 5.3,
+        "mode": "idle_tense",
+        "position": [3.48, 1.64, 1.92],
+        "lookAt": [13.2, 1.45, -2.5],
+        "fov": 105,
+        "tension": 0.15
+      },
+      {
+        "t": 6.4,
+        "mode": "walk_cautious",
+        "position": [3.85, 1.64, -1.2],
+        "lookAt": [14.6, 1.45, -2.4],
+        "fov": 105,
+        "tension": 0.16
+      },
+      {
+        "t": 7.5,
+        "mode": "walk_cautious",
+        "position": [6.3, 1.64, -1.6],
+        "lookAt": [14.6, 1.45, -2.2],
+        "fov": 105,
+        "tension": 0.18
+      },
+      {
+        "t": 8.9,
+        "mode": "idle_tense",
+        "position": [6.3, 1.64, -1.6],
+        "lookAt": [14.6, 1.45, -1.6],
+        "fov": 105,
+        "tension": 0.18
+      },
+      {
+        "t": 11.4,
+        "mode": "walk_cautious",
+        "position": [9.2, 1.64, 0.8],
+        "lookAt": [13.2, 1.46, 1.0],
+        "fov": 105,
+        "tension": 0.18
+      },
+      {
+        "t": 15.0,
+        "mode": "idle_tense",
+        "position": [9.2, 1.64, 0.8],
+        "lookAt": [11.6, 1.46, 1.0],
+        "fov": 104,
+        "tension": 0.2
+      },
+      {
+        "t": 17.6,
+        "mode": "walk_cautious",
+        "position": [9.2, 1.64, 2.2],
+        "lookAt": [11.6, 1.46, 1.0],
+        "fov": 104,
+        "tension": 0.2
+      },
+      {
+        "t": 20.8,
+        "mode": "idle_tense",
+        "position": [9.2, 1.64, 2.2],
+        "lookAt": [11.6, 1.46, 1.0],
+        "fov": 104,
+        "tension": 0.22
+      },
+      {
+        "t": 21.6,
+        "mode": "panic_scan",
+        "whipPan": true,
+        "position": [9.15, 1.64, 1.9],
+        "lookAt": [6.2, 1.35, -14.0],
+        "fov": 107,
+        "tension": 0.35
+      },
+      {
+        "t": 22.8,
+        "mode": "walk_hurried",
+        "position": [9.15, 1.02, -3.2],
+        "lookAt": [7.0, 1.15, -12.0],
+        "fov": 105,
+        "tension": 0.32
+      },
+      {
+        "t": 24.0,
+        "mode": "crouch",
+        "position": [9.15, 0.96, -3.2],
+        "lookAt": [7.6, 1.02, -8.5],
+        "fov": 105,
+        "tension": 0.3
+      },
+      {
+        "t": 25.0,
+        "mode": "peek_side",
+        "peekSign": -1,
+        "position": [8.75, 1.18, -4.55],
+        "lookAt": [7.2, 1.32, -9.2],
+        "fov": 106,
+        "tension": 0.35
+      },
+      {
+        "t": 26.8,
+        "mode": "peek_side",
+        "peekSign": -1,
+        "position": [8.75, 1.18, -4.55],
+        "lookAt": [7.2, 1.32, -9.2],
+        "fov": 106,
+        "tension": 0.35
+      },
+      {
+        "t": 28.0,
+        "mode": "walk_hurried",
+        "position": [3.75, 1.60, -1.15],
+        "lookAt": [4.6, 1.25, 1.8],
+        "fov": 106,
+        "tension": 0.32
+      },
+      {
+        "t": 28.8,
+        "mode": "idle_tense",
+        "position": [3.73, 1.64, 1.85],
+        "lookAt": [5.4, 1.15, 1.9],
+        "fov": 106,
+        "tension": 0.3
+      },
+      {
+        "t": 30.7,
+        "mode": "enter_car",
+        "vehicleId": "carro_prota",
+        "position": [4.55, 1.32, 1.9],
+        "lookAt": [5.5, 1.12, 1.65],
+        "fov": 105,
+        "tension": 0.25
+      },
+      {
+        "t": 32.6,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.0, 0.0],
+        "lookOffset": [0.6, -0.18, -2.0],
+        "fov": 105,
+        "tension": 0.2
+      },
+      {
+        "t": 35.0,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.0, 0.0],
+        "lookOffset": [0.6, -0.02, -9.0],
+        "fov": 106,
+        "tension": 0.2
+      },
+      {
+        "t": 38.2,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.03, 0.0],
+        "lookOffset": [0.0, -0.03, -16.0],
+        "fov": 106,
+        "tension": 0.18
+      },
+      {
+        "t": 39.2,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.03, -0.02],
+        "lookOffset": [-3.2, -0.02, 2.2],
+        "fov": 106,
+        "tension": 0.2
+      },
+      {
+        "t": 40.6,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.03, 0.0],
+        "lookOffset": [0.0, -0.03, -16.0],
+        "fov": 106,
+        "tension": 0.15
+      },
+      {
+        "t": 45.0,
+        "mode": "driving_cockpit",
+        "vehicleId": "carro_prota",
+        "seatOffset": [0.0, 0.03, 0.0],
+        "lookOffset": [0.0, -0.03, -16.0],
+        "fov": 106,
+        "tension": 0.15
+      }
+    ],
+    "hands": [
+      {
+        "start": 0.0,
+        "end": 1.35,
+        "left": { "socket": "carro_prota:Socket_Steering_L", "snapSocket": true, "holdEnd": false },
+        "right": { "socket": "carro_prota:Socket_Steering_R", "snapSocket": true, "holdEnd": false }
+      },
+      {
+        "start": 1.35,
+        "end": 6.2,
+        "left": { "item": "none" },
+        "right": { "item": "none" }
+      },
+      {
+        "start": 6.2,
+        "end": 9.4,
+        "left": { "item": "none" },
+        "right": { "item": "phone", "phoneFocus": true }
+      },
+      {
+        "start": 9.4,
+        "end": 21.0,
+        "left": { "item": "none" },
+        "right": { "item": "none" }
+      },
+      {
+        "start": 21.1,
+        "end": 27.6,
+        "left": { "item": "none" },
+        "right": { "item": "flashlight" }
+      },
+      {
+        "start": 27.6,
+        "end": 32.5,
+        "left": { "item": "none" },
+        "right": { "item": "none" }
+      },
+      {
+        "start": 32.5,
+        "end": 35.0,
+        "left": { "socket": "carro_prota:Socket_Steering_L", "snapSocket": false, "holdEnd": true },
+        "right": { "socket": "carro_prota:Socket_Ignition", "item": "keys", "snapSocket": false, "holdEnd": true }
+      },
+      {
+        "start": 35.0,
+        "end": 45.5,
+        "left": { "socket": "carro_prota:Socket_Steering_L", "snapSocket": true, "holdEnd": true },
+        "right": { "socket": "carro_prota:Socket_Steering_R", "snapSocket": true, "holdEnd": true }
+      }
+    ],
+    "phoneScreens": [
+      {
+        "t": 0.0,
+        "timeText": "13:00",
+        "battery": 88,
+        "contact": "Lab Blocos 2 e 3",
+        "status": "teste funcional",
+        "messages": [
+          { "from": "them", "text": "Protagonista: Leonard | NPC: Kate" },
+          { "from": "them", "text": "Seg 01: exit_car, cup->phone, walk_cautious e grade 1m." }
+        ]
+      },
+      {
+        "t": 6.8,
+        "timeText": "13:00",
+        "battery": 88,
+        "contact": "Lab Blocos 2 e 3",
+        "status": "em execucao",
+        "messages": [
+          { "from": "them", "text": "Protagonista: Leonard | NPC: Kate" },
+          { "from": "them", "text": "Seg 02: gestos, lip-sync, Look-At, crouch, peek_side e run." },
+          { "from": "me", "text": "Seg 03: enter_car, ignicao, volante IK e retrovisor planar." }
+        ]
+      }
+    ]
+  },
+  "actors": [
+    {
+      "id": "kate_01",
+      "asset": "kate",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "position": [14.8, 0.0, -6.0],
+          "yaw": 0.0,
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 5.5,
+          "position": [14.8, 0.0, -6.0],
+          "yaw": 0.0,
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 9.8,
+          "position": [14.8, 0.0, 0.9],
+          "yaw": 0.0,
+          "easing": "linear",
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 11.4,
+          "position": [14.6, 0.0, 1.0],
+          "yaw": -1.57,
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 14.5,
+          "position": [11.6, 0.0, 1.0],
+          "yaw": -1.57,
+          "easing": "trapezoid",
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 15.0,
+          "position": [11.6, 0.0, 1.0],
+          "yaw": -1.57,
+          "clip": "happy_gesture",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 17.2,
+          "position": [11.6, 0.0, 1.0],
+          "yaw": -1.57,
+          "clip": "nod_yes",
+          "expression": "suspicious",
+          "headTrack": "camera"
+        },
+        {
+          "t": 18.8,
+          "position": [11.6, 0.0, 1.0],
+          "yaw": -2.35,
+          "clip": "acknowledging",
+          "expression": "neutral",
+          "headTrack": [5.2, 1.4, -14.0]
+        },
+        {
+          "t": 20.4,
+          "position": [11.6, 0.0, 1.0],
+          "yaw": -2.55,
+          "clip": "look_away",
+          "expression": "tense",
+          "headTrack": [5.2, 1.4, -14.0]
+        },
+        {
+          "t": 22.8,
+          "position": [11.6, 0.0, 1.0],
+          "yaw": -2.75,
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 26.2,
+          "position": [7.2, 0.0, -9.2],
+          "yaw": -2.75,
+          "easing": "anticipation",
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 31.0,
+          "position": [7.2, 0.0, -9.2],
+          "yaw": 0.25,
+          "clip": "weight_shift",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 34.5,
+          "position": [4.6, 0.0, -6.5],
+          "yaw": 0.35,
+          "easing": "trapezoid",
+          "clip": "acknowledging",
+          "expression": "neutral",
+          "headTrack": "camera"
+        },
+        {
+          "t": 45.0,
+          "position": [4.6, 0.0, -6.5],
+          "yaw": 3.05,
+          "clip": "standing_idle",
+          "expression": "neutral",
+          "headTrack": "camera"
+        }
+      ]
+    }
+  ],
+  "lookCheckTimes": [0.8, 7.2, 13.5, 16.5, 25.5, 36.2]
+}

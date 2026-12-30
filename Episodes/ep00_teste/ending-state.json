@@ -1,0 +1,59 @@
+{
+  "episodeId": "ep00_teste",
+  "frame": 1049,
+  "t": 34.967,
+  "set": "posto_vale",
+  "mood": "night_suspense",
+  "timeOfDay": null,
+  "fog": "medium",
+  "camera": {
+    "position": [
+      -0.374,
+      1.237,
+      -148.105
+    ],
+    "eulerYXZ": [
+      0.004,
+      -0.01,
+      -0.007
+    ],
+    "fov": 112,
+    "mode": "panic_scan"
+  },
+  "vehicles": {
+    "carro_prota": {
+      "position": [
+        0,
+        0,
+        -148
+      ],
+      "yaw": 0,
+      "doorFL": 0,
+      "steer": 0
+    }
+  },
+  "actors": {
+    "cachorro_01": {
+      "id": "cachorro_01",
+      "position": [
+        2.9,
+        0,
+        0.8
+      ],
+      "yaw": 1.48,
+      "speedMps": 0,
+      "activeClip": "dog_bark"
+    },
+    "figurante_01": {
+      "id": "figurante_01",
+      "position": [
+        0,
+        0,
+        -152.201
+      ],
+      "yaw": 0,
+      "speedMps": 0.12,
+      "activeClip": "body_block"
+    }
+  }
+}

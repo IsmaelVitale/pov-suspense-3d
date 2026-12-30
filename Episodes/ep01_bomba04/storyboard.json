@@ -1,0 +1,464 @@
+{
+  "episodeId": "ep01_bomba04",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 55.0,
+  "set": "posto_vale_interior",
+  "preset": "madrugada_neblina",
+  "timeOfDay": 2.3,
+  "fog": "subtle",
+  "weather": "mist",
+  "continueFrom": null,
+  "collision": {
+    "enabled": false
+  },
+  "segments": [
+    {
+      "id": "seg_01",
+      "start": 0.0,
+      "end": 18.0,
+      "label": "Cena 1-3A: Gancho CAM 04 real (+8.5s), patio vazio, chegada -Z->+Z faixa interna do carro prata, saida continua de Lewis e entrada na loja"
+    },
+    {
+      "id": "seg_02",
+      "start": 18.0,
+      "end": 38.0,
+      "label": "Cena 3B-5B: Viva-voz da Bia, cafe para Lewis, virada CAM 04 ampliada, encarada fria e ligacao Caixa Postal"
+    },
+    {
+      "id": "seg_03",
+      "start": 38.0,
+      "end": 55.0,
+      "label": "Cena 5C-6: Lewis caminha devagar rumo a porta (dentro da loja), chegada da Bia, Josh desce, painel TRANCA/ALARME livre e Escolha A/B"
+    }
+  ],
+  "setDoors": [
+    {
+      "node": "Store_Door",
+      "axis": "y",
+      "openSign": 1,
+      "keyframes": [
+        { "t": 0.0, "angle": 0.0 },
+        { "t": 13.75, "angle": 0.0 },
+        { "t": 14.10, "angle": 0.497 },
+        { "t": 14.25, "angle": 0.863 },
+        { "t": 14.40, "angle": 1.201 },
+        { "t": 14.70, "angle": 1.48 },
+        { "t": 15.30, "angle": 1.48 },
+        { "t": 15.75, "angle": 1.249 },
+        { "t": 16.05, "angle": 0.819 },
+        { "t": 16.35, "angle": 0.360 },
+        { "t": 16.80, "angle": 0.0 },
+        { "t": 55.0, "angle": 0.0 }
+      ]
+    }
+  ],
+  "cctv": {
+    "enabled": true,
+    "screenMeshName": "CCTV_Screen",
+    "cameraSocketName": "Socket_CCTV_Cam04",
+    "cameraPosition": [12.6, 3.55, -6.2],
+    "cameraLookAt": [10.0, 1.05, -1.6],
+    "fov": 64,
+    "baseTimeSeconds": 8280,
+    "deltaSeconds": 9.8,
+    "hudDeltaSeconds": 60,
+    "modeWindows": [
+      { "start": 0.0, "end": 15.2, "mode": "fullscreen" },
+      { "start": 25.2, "end": 32.0, "mode": "fullscreen" }
+    ]
+  },
+  "vehicles": [
+    {
+      "id": "carro_prata",
+      "asset": "carro_prata",
+      "keyframes": [
+        { "t": 0.0, "position": [0.0, 0.0, -68.0], "yaw": 3.1416, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 0.0 },
+        { "t": 4.2, "position": [0.0, 0.0, -36.0], "yaw": 3.1416, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 },
+        { "t": 5.2, "position": [3.2, 0.0, -21.0], "yaw": 2.95, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 },
+        { "t": 6.1, "position": [8.8, 0.0, -12.0], "yaw": 2.75, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 },
+        { "t": 6.8, "position": [10.6, 0.0, -7.0], "yaw": 3.1416, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 },
+        { "t": 7.8, "position": [10.6, 0.0, -2.0], "yaw": 3.1416, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 0.85 },
+        { "t": 55.0, "position": [10.6, 0.0, -2.0], "yaw": 3.1416, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 0.75 }
+      ]
+    },
+    {
+      "id": "carro_branco_bia",
+      "asset": "carro_branco_bia",
+      "keyframes": [
+        { "t": 0.0, "position": [0.0, 0.0, 130.0], "yaw": 0.0, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 0.0 },
+        { "t": 41.8, "position": [0.0, 0.0, 72.0], "yaw": 0.0, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 },
+        { "t": 44.0, "position": [1.6, 0.0, 22.0], "yaw": -0.20, "doorFL": 0.0, "doorFR": 0.0, "steer": -0.28, "headlights": 1.0 },
+        { "t": 45.6, "position": [4.9, 0.0, 2.0], "yaw": -0.22, "doorFL": 0.0, "doorFR": 0.0, "steer": -0.22, "headlights": 1.0 },
+        { "t": 46.8, "position": [6.35, 0.0, -8.2], "yaw": 0.0, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 },
+        { "t": 55.0, "position": [6.35, 0.0, -8.2], "yaw": 0.0, "doorFL": 0.0, "doorFR": 0.0, "steer": 0.0, "headlights": 1.0 }
+      ]
+    }
+  ],
+  "pov": {
+    "character": "leonard",
+    "baseFov": 96,
+    "keyframes": [
+      {
+        "t": 0.0,
+        "mode": "idle_tense",
+        "position": [16.78, 1.48, -1.72],
+        "lookAt": [16.02, 1.265, -1.65],
+        "fov": 62,
+        "tension": 0.40
+      },
+      {
+        "t": 2.3,
+        "mode": "idle_tense",
+        "position": [16.72, 1.46, -1.66],
+        "lookAt": [16.02, 1.265, -1.65],
+        "fov": 60,
+        "tension": 0.48
+      },
+      {
+        "t": 2.9,
+        "mode": "idle_tense",
+        "whipPan": true,
+        "position": [16.72, 1.58, -1.80],
+        "lookAt": [8.29, 1.32, -2.0],
+        "fov": 92,
+        "tension": 0.56
+      },
+      {
+        "t": 4.4,
+        "mode": "walk_cautious",
+        "position": [16.68, 1.62, -2.18],
+        "lookAt": [8.29, 1.25, -2.0],
+        "fov": 90,
+        "tension": 0.58
+      },
+      {
+        "t": 5.2,
+        "mode": "idle_tense",
+        "position": [16.70, 1.62, -2.05],
+        "lookAt": [4.5, 1.05, -10.5],
+        "fov": 94,
+        "tension": 0.62
+      },
+      {
+        "t": 6.2,
+        "mode": "idle_tense",
+        "position": [16.72, 1.62, -1.90],
+        "lookAt": [7.8, 1.12, -5.8],
+        "fov": 94,
+        "tension": 0.65
+      },
+      {
+        "t": 8.0,
+        "mode": "idle_tense",
+        "position": [16.90, 1.60, -1.85],
+        "lookAt": [10.6, 1.18, -2.0],
+        "fov": 94,
+        "tension": 0.70
+      },
+      {
+        "t": 8.6,
+        "mode": "walk_cautious",
+        "position": [16.78, 1.48, -1.68],
+        "lookAt": [16.047, 1.254, -1.602],
+        "fov": 56,
+        "tension": 0.76
+      },
+      {
+        "t": 11.8,
+        "mode": "idle_tense",
+        "position": [16.76, 1.48, -1.68],
+        "lookAt": [16.047, 1.254, -1.602],
+        "fov": 56,
+        "tension": 0.80
+      },
+      {
+        "t": 12.9,
+        "mode": "idle_tense",
+        "whipPan": true,
+        "position": [16.95, 1.60, -1.80],
+        "lookAt": [13.24, 1.38, -0.50],
+        "fov": 92,
+        "tension": 0.78
+      },
+      {
+        "t": 16.6,
+        "mode": "idle_tense",
+        "position": [17.05, 1.60, -1.88],
+        "lookAt": [14.95, 1.46, -1.85],
+        "fov": 90,
+        "tension": 0.72
+      },
+      {
+        "t": 17.8,
+        "mode": "peek_side",
+        "peekSign": -1,
+        "peekAmount": 0.22,
+        "position": [16.98, 1.58, -1.42],
+        "lookAt": [14.88, 1.38, 0.435],
+        "fov": 90,
+        "tension": 0.75
+      },
+      {
+        "t": 18.4,
+        "mode": "idle_tense",
+        "position": [17.05, 1.58, -1.72],
+        "lookAt": [14.95, 1.44, -0.85],
+        "fov": 76,
+        "tension": 0.78
+      },
+      {
+        "t": 22.2,
+        "mode": "idle_tense",
+        "position": [17.05, 1.58, -1.78],
+        "lookAt": [14.95, 1.44, -1.45],
+        "fov": 76,
+        "tension": 0.80
+      },
+      {
+        "t": 25.0,
+        "mode": "idle_tense",
+        "position": [16.95, 1.58, -1.88],
+        "lookAt": [14.95, 1.46, -1.95],
+        "fov": 92,
+        "tension": 0.82
+      },
+      {
+        "t": 25.8,
+        "mode": "idle_tense",
+        "whipPan": true,
+        "position": [16.72, 1.46, -1.66],
+        "lookAt": [16.02, 1.265, -1.65],
+        "fov": 58,
+        "tension": 0.90
+      },
+      {
+        "t": 31.8,
+        "mode": "idle_tense",
+        "position": [16.68, 1.45, -1.65],
+        "lookAt": [16.02, 1.265, -1.65],
+        "fov": 58,
+        "tension": 0.94
+      },
+      {
+        "t": 32.5,
+        "mode": "idle_tense",
+        "whipPan": true,
+        "position": [16.98, 1.60, -1.65],
+        "lookAt": [14.85, 1.46, -0.55],
+        "fov": 94,
+        "tension": 0.95
+      },
+      {
+        "t": 35.5,
+        "mode": "idle_tense",
+        "position": [17.15, 1.58, -1.75],
+        "lookAt": [14.85, 1.42, -0.55],
+        "fov": 76,
+        "tension": 0.96
+      },
+      {
+        "t": 39.2,
+        "mode": "idle_tense",
+        "position": [17.15, 1.58, -1.75],
+        "lookAt": [14.85, 1.42, -0.55],
+        "fov": 76,
+        "tension": 0.97
+      },
+      {
+        "t": 41.5,
+        "mode": "idle_tense",
+        "position": [17.08, 1.58, -1.70],
+        "lookAt": [14.85, 1.38, -0.55],
+        "fov": 94,
+        "tension": 0.98
+      },
+      {
+        "t": 46.8,
+        "mode": "panic_scan",
+        "position": [16.85, 1.62, -1.15],
+        "lookAt": [6.35, 1.20, -7.8],
+        "fov": 96,
+        "tension": 0.99
+      },
+      {
+        "t": 49.8,
+        "mode": "walk_hurried",
+        "position": [15.45, 1.52, -0.35],
+        "lookAt": [14.88, 1.38, 0.435],
+        "fov": 82,
+        "tension": 1.0
+      },
+      {
+        "t": 52.2,
+        "mode": "panic_scan",
+        "position": [15.20, 1.56, -0.55],
+        "lookAt": [6.35, 1.20, -7.8],
+        "fov": 94,
+        "tension": 1.0
+      },
+      {
+        "t": 55.0,
+        "mode": "idle_tense",
+        "position": [15.40, 1.50, -0.38],
+        "lookAt": [14.88, 1.38, 0.435],
+        "fov": 80,
+        "tension": 1.0
+      }
+    ],
+    "hands": [
+      {
+        "start": 18.0,
+        "end": 22.2,
+        "left": { "item": "none" },
+        "right": { "item": "phone", "phoneFocus": true }
+      },
+      {
+        "start": 22.6,
+        "end": 24.5,
+        "left": { "item": "none" },
+        "right": { "item": "cup" }
+      },
+      {
+        "start": 35.5,
+        "end": 39.2,
+        "left": { "item": "none" },
+        "right": { "item": "phone", "phoneFocus": true }
+      }
+    ],
+    "phoneScreens": [
+      {
+        "t": 17.8,
+        "timeText": "02:18",
+        "battery": 64,
+        "signalBars": 3,
+        "contact": "Bia",
+        "status": "chamando",
+        "call": {
+          "caller": "Bia",
+          "subtitle": "Chamada recebida",
+          "status": "incoming",
+          "startedAt": 18.0
+        }
+      },
+      {
+        "t": 18.8,
+        "timeText": "02:18",
+        "battery": 64,
+        "signalBars": 3,
+        "contact": "Bia",
+        "status": "viva-voz",
+        "call": {
+          "caller": "Bia",
+          "subtitle": "Viva-voz",
+          "status": "active",
+          "startedAt": 18.8
+        }
+      },
+      {
+        "t": 35.3,
+        "timeText": "02:18",
+        "battery": 63,
+        "signalBars": 2,
+        "signalDropAt": 37.2,
+        "contact": "Bia",
+        "status": "ligando",
+        "call": {
+          "caller": "Bia",
+          "subtitle": "Caixa Postal",
+          "status": "ended",
+          "startedAt": 35.5
+        }
+      }
+    ]
+  },
+  "actors": [
+    {
+      "id": "cliente_01",
+      "asset": "lewis",
+      "vehicleSegments": [
+        { "start": 0.0, "end": 8.0, "state": "seated", "vehicle": "carro_prata", "seat": "driver" },
+        {
+          "start": 8.0,
+          "end": 12.1,
+          "state": "exiting_car",
+          "vehicle": "carro_prata",
+          "seat": "driver",
+          "clip": "Hero_CarExit_CloseDoor",
+          "blendIn": 0.2,
+          "blendOut": 0.2,
+          "doorCurve": [
+            [0.0, 0.0],
+            [0.0556, 0.561],
+            [0.1111, 1.18],
+            [0.6111, 1.18],
+            [0.6667, 1.1394],
+            [0.7222, 0.7395],
+            [0.7778, 0.2277],
+            [0.8333, 0.0],
+            [1.0, 0.0]
+          ]
+        }
+      ],
+      "heroClips": [
+        {
+          "start": 13.2,
+          "end": 15.4,
+          "clip": "Hero_OpenStoreDoor",
+          "anchorSocket": "posto_vale_interior:Socket_Store_Door_Pivot",
+          "offset": [-0.62, 0.0, 0.62],
+          "yawOffset": 1.5708,
+          "blendIn": 0.18,
+          "blendOut": 0.18,
+          "loop": false
+        }
+      ],
+      "keyframes": [
+        { "t": 0.0, "position": [10.98, 0.0, -2.0], "yaw": 0.0, "clip": "standing_idle", "expression": "neutral", "headTrack": "camera" },
+        { "t": 12.1, "position": [11.92, 0.0, -1.785], "yaw": 0.45, "clip": "walk_slow", "expression": "neutral", "headTrack": "camera" },
+        { "t": 13.2, "position": [12.62, 0.09, -0.35], "yaw": 1.57, "clip": "walk_slow", "expression": "neutral", "headTrack": "camera" },
+        { "t": 15.4, "position": [14.32, 0.12, -0.82], "yaw": 2.45, "clip": "walk_slow", "expression": "neutral", "headTrack": "camera" },
+        { "t": 16.5, "position": [14.95, 0.12, -1.85], "yaw": 1.57, "clip": "acknowledging", "expression": "neutral", "headTrack": "camera" },
+        { "t": 22.5, "position": [14.95, 0.12, -1.85], "yaw": 1.57, "clip": "standing_idle", "expression": "suspicious", "headTrack": "camera" },
+        { "t": 25.5, "position": [14.95, 0.12, -1.95], "yaw": 1.57, "clip": "acknowledging", "expression": "neutral", "headTrack": "camera" },
+        { "t": 32.0, "position": [14.85, 0.12, -0.55], "yaw": 1.25, "clip": "weight_shift", "expression": "tense", "headTrack": "camera", "teleport": true },
+        { "t": 36.0, "position": [14.85, 0.12, -0.55], "yaw": 1.25, "clip": "sarcastic_nod", "expression": "tense", "headTrack": "camera" },
+        { "t": 44.0, "position": [14.85, 0.12, -0.55], "yaw": -1.57, "clip": "weight_shift", "expression": "tense", "headTrack": "camera" },
+        { "t": 55.0, "position": [13.75, 0.12, -0.50], "yaw": -1.57, "clip": "walk_slow", "expression": "tense", "headTrack": "camera" }
+      ]
+    },
+    {
+      "id": "comparsa_01",
+      "asset": "josh",
+      "vehicleSegments": [
+        { "start": 0.0, "end": 43.5, "state": "seated", "vehicle": "carro_prata", "seat": "passenger" }
+      ],
+      "keyframes": [
+        { "t": 0.0, "position": [10.22, 0.0, -2.0], "yaw": 0.0, "clip": "standing_idle" },
+        { "t": 43.5, "position": [9.25, 0.0, -2.0], "yaw": 1.55, "clip": "standing_idle", "teleport": true },
+        { "t": 55.0, "position": [7.15, 0.0, -7.2], "yaw": 0.25, "clip": "walk_slow" }
+      ]
+    },
+    {
+      "id": "bia_01",
+      "asset": "kate",
+      "keyframes": [
+        { "t": 0.0, "position": [0.0, 0.0, 130.0], "yaw": 0.0, "clip": "standing_idle", "teleport": true },
+        { "t": 47.0, "position": [5.25, 0.0, -8.2], "yaw": 1.4, "clip": "standing_idle", "teleport": true },
+        { "t": 55.0, "position": [5.25, 0.0, -8.2], "yaw": 1.4, "clip": "standing_idle" }
+      ]
+    }
+  ],
+  "overlays": {
+    "choiceAB": {
+      "start": 50.0,
+      "end": 55.0,
+      "prompt": "O QUE VOCE FAZ?",
+      "optionA": "A — Correr pro patio antes da Bia sair",
+      "optionB": "B — Trancar a loja e disparar o alarme",
+      "cta": "COMENTE A OU B"
+    }
+  },
+  "lookCheckTimes": [1.0, 3.6, 5.6, 9.6, 13.5, 49.8]
+}

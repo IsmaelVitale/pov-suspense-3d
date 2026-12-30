@@ -1,0 +1,219 @@
+{
+  "language": "pt",
+  "duration": 35.0,
+  "lines": [
+    {
+      "id": "cue_01_dog_bark_station",
+      "speakerId": "cachorro_01",
+      "type": "animal",
+      "subtitle": false,
+      "start": 3.4,
+      "audio": "../../assets/sfx/sfx_dog_growl_bark.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.05,
+      "pan": -0.35,
+      "text": ""
+    },
+    {
+      "id": "cue_02_dog_bark_escape",
+      "speakerId": "cachorro_01",
+      "type": "animal",
+      "subtitle": false,
+      "start": 10.2,
+      "audio": "../../assets/sfx/sfx_dog_growl_bark.mp3",
+      "acoustics": "outdoor_far",
+      "volume": 0.65,
+      "duration": 2.1,
+      "pan": -0.55,
+      "text": ""
+    }
+  ],
+  "sfx": [
+    {
+      "id": "amb_night_station",
+      "start": 0.0,
+      "duration": 18.8,
+      "loop": true,
+      "fadeIn": 0.2,
+      "fadeOut": 1.2,
+      "audio": "../../assets/sfx/amb_night_station.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 0.34,
+      "pan": 0.0
+    },
+    {
+      "id": "bgm_suspense_drone_part1",
+      "start": 2.4,
+      "duration": 20.6,
+      "loop": true,
+      "fadeIn": 1.0,
+      "fadeOut": 1.6,
+      "audio": "../../assets/sfx/bgm_suspense_drone.mp3",
+      "acoustics": "bgm_bed",
+      "volume": 0.58,
+      "pan": 0.0
+    },
+    {
+      "id": "bgm_suspense_drone_part2",
+      "start": 28.8,
+      "duration": 6.2,
+      "loop": true,
+      "fadeIn": 0.6,
+      "fadeOut": 0.05,
+      "audio": "../../assets/sfx/bgm_suspense_drone.mp3",
+      "acoustics": "bgm_bed",
+      "volume": 0.72,
+      "pan": 0.0
+    },
+    {
+      "id": "phone_msg_01_intro",
+      "start": 0.15,
+      "duration": 0.7,
+      "audio": "../../assets/sfx/sfx_phone_msg.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 0.72,
+      "pan": 0.05
+    },
+    {
+      "id": "phone_msg_02_urgent",
+      "start": 1.48,
+      "audio": "../../assets/sfx/sfx_phone_msg.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.05,
+      "pan": 0.05
+    },
+    {
+      "id": "cj_valley_fog_run",
+      "start": 2.45,
+      "audio": "../../assets/sfx/sfx_shadow_run_whoosh.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.0,
+      "pan": -0.15
+    },
+    {
+      "id": "flashlight_click_on",
+      "start": 2.95,
+      "audio": "../../assets/sfx/sfx_flashlight_click.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 0.95,
+      "pan": 0.18
+    },
+    {
+      "id": "cj_station_reveal_sting",
+      "start": 5.85,
+      "audio": "../../assets/sfx/sfx_reveal_sting.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.15,
+      "pan": 0.25
+    },
+    {
+      "id": "prota_sprint_to_car",
+      "start": 8.6,
+      "duration": 1.4,
+      "audio": "../../assets/sfx/sfx_footsteps_sprint.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 0.85,
+      "pan": 0.0
+    },
+    {
+      "id": "car_door_open_keys",
+      "start": 9.15,
+      "audio": "../../assets/sfx/sfx_car_door_open_keys.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.0,
+      "pan": -0.15
+    },
+    {
+      "id": "cj_sprint_to_window",
+      "start": 10.65,
+      "duration": 1.55,
+      "audio": "../../assets/sfx/sfx_footsteps_sprint.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.1,
+      "pan": 0.72
+    },
+    {
+      "id": "car_door_slam_lock",
+      "start": 11.75,
+      "audio": "../../assets/sfx/sfx_car_door_slam_lock.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.25,
+      "pan": -0.45
+    },
+    {
+      "id": "cj_handle_yank_glass_bang",
+      "start": 12.25,
+      "audio": "../../assets/sfx/sfx_handle_yank_glass_bang.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.25,
+      "pan": 0.78
+    },
+    {
+      "id": "car_ignition_fail",
+      "start": 14.3,
+      "audio": "../../assets/sfx/sfx_ignition_fail.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.05,
+      "pan": 0.1
+    },
+    {
+      "id": "car_engine_start_clean",
+      "start": 17.15,
+      "duration": 2.1,
+      "fadeOut": 0.45,
+      "audio": "../../assets/sfx/sfx_car_engine_start.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.08,
+      "pan": 0.0
+    },
+    {
+      "id": "car_launch_accel_smooth",
+      "start": 18.35,
+      "duration": 4.1,
+      "fadeIn": 0.15,
+      "fadeOut": 1.0,
+      "audio": "../../assets/sfx/sfx_car_launch_accel.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.1,
+      "pan": 0.0
+    },
+    {
+      "id": "amb_car_driving_highway",
+      "start": 21.4,
+      "duration": 10.6,
+      "loop": true,
+      "fadeIn": 1.0,
+      "fadeOut": 0.7,
+      "audio": "../../assets/sfx/amb_car_driving.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 0.56,
+      "pan": 0.0
+    },
+    {
+      "id": "cj_highway_reveal_sting",
+      "start": 29.35,
+      "duration": 1.9,
+      "audio": "../../assets/sfx/sfx_reveal_sting.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.15,
+      "pan": 0.0
+    },
+    {
+      "id": "highway_brake_skid_and_cliffhanger",
+      "start": 30.8,
+      "audio": "../../assets/sfx/sfx_brake_skid_cliffhanger.mp3",
+      "acoustics": "sfx_raw",
+      "volume": 1.3,
+      "pan": 0.0
+    },
+    {
+      "id": "cj_final_sprint_at_windshield",
+      "start": 33.4,
+      "duration": 1.6,
+      "audio": "../../assets/sfx/sfx_footsteps_sprint.mp3",
+      "acoustics": "cabin_muffled",
+      "volume": 1.15,
+      "pan": 0.0
+    }
+  ]
+}
